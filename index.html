@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Arjun Rathod — IGCSE Computer Science Teacher & STEAM Lab Lead, Bangalore. Building makers, thinkers, and problem-solvers."/>
+<title>Arjun Rathod | IGCSE CS Teacher & STEAM Lab Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & TOKENS ────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F6F2; --sf:#fff; --br:#E8E4DC; --br2:#C8C4BC;
+  --ink:#1C1917; --mt:#78716C; --dm:#A8A29E; --tg:#F5F0E8; --tt:#57534E;
+  --teal:#0F766E; --teal-d:#0D5F58; --teal-l:#CCFBF1; --teal-b:#99F6E4;
+  --ora:#EA580C;  --ora-l:#FFF7ED;  --ora-b:#FED7AA;
+  --pur:#6D28D9;  --pur-l:#EDE9FE;  --pur-b:#C4B5FD;
+  --max:720px; --r:12px;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.65}
+::selection{background:var(--teal);color:#fff}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+hr{border:none;border-top:1px solid var(--br)}
+
+.w{max-width:var(--max);margin:0 auto;padding:0 1.75rem}
+.sl{font-family:'DM Mono',monospace;font-size:11px;color:var(--dm);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2rem}
+.chip{font-family:'DM Mono',monospace;font-size:11px;padding:.2rem .6rem;border-radius:4px;background:var(--tg);color:var(--tt);border:1px solid var(--br)}
+.chip-t{font-family:'DM Mono',monospace;font-size:11px;padding:.2rem .6rem;border-radius:4px;background:var(--teal-l);color:var(--teal);border:1px solid var(--teal-b)}
+.chip-o{font-family:'DM Mono',monospace;font-size:11px;padding:.2rem .6rem;border-radius:4px;background:var(--ora-l);color:var(--ora);border:1px solid var(--ora-b)}
+.chip-p{font-family:'DM Mono',monospace;font-size:11px;padding:.2rem .6rem;border-radius:4px;background:var(--pur-l);color:var(--pur);border:1px solid var(--pur-b)}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:50;background:rgba(248,246,242,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--br);transform:translateY(-60px);opacity:0;transition:transform .3s ease,opacity .3s ease}
+nav.show{transform:none;opacity:1}
+.ni{max-width:var(--max);margin:0 auto;padding:0 1.75rem;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nb{font-family:'DM Mono',monospace;font-size:13px;color:var(--mt)}
+.nl{display:flex;gap:1.5rem}
+.nl a{font-size:13px;color:var(--mt);transition:color .15s}
+.nl a:hover,.nl a.on{color:var(--ink);text-decoration:none}
+@media(max-width:600px){.nl a:not(:last-child){display:none}}
+
+/* ── HERO ── */
+.hero{padding:5.5rem 0 5rem}
+.badge-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Mono',monospace;font-size:12px;padding:.3rem .8rem;border-radius:100px;border:1px solid var(--br);background:var(--sf)}
+.badge.teal{background:var(--teal-l);border-color:var(--teal-b);color:var(--teal)}
+.badge.ora{background:var(--ora-l);border-color:var(--ora-b);color:var(--ora)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.av-wrap{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem}
+.av{width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,var(--teal),#14B8A6);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:16px;font-weight:500;color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--br2);flex-shrink:0}
+.av-info{}
+.av-name{font-family:'DM Mono',monospace;font-size:14px;color:var(--mt)}
+.av-name span{color:var(--teal)}
+.av-loc{font-family:'DM Mono',monospace;font-size:12px;color:var(--dm);margin-top:.15rem}
+.h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,4.8vw,2.75rem);font-weight:700;line-height:1.17;letter-spacing:-.01em;margin-bottom:1.35rem}
+.h1 em{font-style:italic;color:var(--teal)}
+.hero-body{color:var(--mt);font-size:15.5px;line-height:1.82;max-width:590px;margin-bottom:1.75rem}
+.hero-body p{margin-bottom:.85rem}
+.hero-body p:last-child{margin-bottom:0}
+.hero-body strong{color:var(--ink);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:1.75rem}
+.btn-p{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.15rem;border-radius:8px;background:var(--teal);color:#fff;font-size:13.5px;font-weight:500;border:none;cursor:pointer;transition:background .15s}
+.btn-p:hover{background:var(--teal-d);text-decoration:none;color:#fff}
+.btn-o{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.15rem;border-radius:8px;background:var(--sf);color:var(--mt);font-size:13.5px;border:1px solid var(--br2);cursor:pointer;transition:all .15s}
+.btn-o:hover{color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.07);text-decoration:none}
+.soc{display:flex;gap:1rem;margin-bottom:2.5rem}
+.soc a{color:var(--dm);transition:color .15s;display:flex;align-items:center}
+.soc a:hover{color:var(--ink);text-decoration:none}
+.soc svg{width:18px;height:18px}
+
+/* Metric strip */
+.mstrip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--br);border-radius:var(--r);background:var(--sf);overflow:hidden;margin-bottom:2rem}
+.mc{padding:1.1rem .75rem;text-align:center;border-right:1px solid var(--br)}
+.mc:last-child{border-right:none}
+.mv{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--teal);display:block;line-height:1}
+.ml{font-family:'DM Mono',monospace;font-size:10px;color:var(--dm);margin-top:.3rem;line-height:1.35}
+.hn{display:flex;flex-wrap:wrap;gap:.15rem .85rem;margin-top:1.75rem}
+.hn a{font-size:14px;color:var(--mt);border-bottom:1px solid var(--br2);padding-bottom:1px;transition:all .15s}
+.hn a:hover{color:var(--ink);border-color:var(--ink);text-decoration:none}
+
+/* ── PHILOSOPHY ── */
+.sec{padding:4.5rem 0;border-top:1px solid var(--br)}
+.phi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;border:1px solid var(--br);border-radius:var(--r);overflow:hidden;background:var(--br)}
+.phi-cell{background:var(--sf);padding:1.1rem 1.25rem}
+.phi-icon{font-size:1.4rem;margin-bottom:.55rem}
+.phi-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:.3rem}
+.phi-desc{font-size:12.5px;color:var(--mt);line-height:1.6}
+
+/* ── EXPERIENCE / IGCSE ── */
+.job{border:1px solid var(--br);border-radius:var(--r);overflow:hidden;background:var(--sf);margin-bottom:1.25rem}
+.jh{display:flex;align-items:flex-start;gap:1rem;padding:1.35rem 1.5rem}
+.jlogo{width:46px;height:46px;border-radius:10px;flex-shrink:0;background:var(--teal-l);border:1px solid var(--teal-b);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--teal)}
+.jinfo{flex:1;min-width:0}
+.jorg{font-size:13px;color:var(--mt)}
+.jrole{font-size:15.5px;font-weight:500;color:var(--ink);margin:.15rem 0}
+.jmeta{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--dm)}
+.jbadge{flex-shrink:0;font-family:'DM Mono',monospace;font-size:11px;padding:.2rem .65rem;border-radius:4px;background:var(--teal-l);color:var(--teal);border:1px solid var(--teal-b)}
+.jsum{padding:0 1.5rem 1.1rem;border-top:1px solid var(--br);font-size:14px;color:var(--mt);line-height:1.78;margin-top:1rem}
+
+/* Accordion */
+.acc-list{border-top:1px solid var(--br)}
+.acc-btn{width:100%;text-align:left;padding:.95rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;background:none;border:none;cursor:pointer;border-bottom:1px solid var(--br);transition:background .12s}
+.acc-btn:hover{background:rgba(0,0,0,.018)}
+.acc-lbl{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--dm);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem}
+.acc-title{font-size:14px;font-weight:500;color:var(--ink)}
+.acc-icon{color:var(--dm);flex-shrink:0;margin-top:.15rem;font-size:18px;line-height:1;transition:transform .2s}
+.acc-icon.open{transform:rotate(45deg)}
+.acc-body{display:none;padding:1.15rem 1.5rem 1.35rem;border-bottom:1px solid var(--br);background:#FAFAF8}
+.acc-body.show{display:block}
+.acc-sum{font-size:13.5px;color:var(--mt);line-height:1.75;margin-bottom:.85rem;font-style:italic}
+.acc-ul{list-style:none;padding:0;margin-bottom:.9rem}
+.acc-ul li{font-size:13px;color:var(--mt);line-height:1.7;padding:.25rem 0 .25rem 1.15rem;position:relative;border-bottom:1px solid var(--br)}
+.acc-ul li:last-child{border-bottom:none}
+.acc-ul li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:11px;top:.42rem}
+.acc-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem}
+.acc-metrics{display:flex;flex-wrap:wrap;gap:1.5rem;padding-top:.75rem;border-top:1px solid var(--br)}
+.am-val{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--teal);display:block;line-height:1}
+.am-lbl{font-family:'DM Mono',monospace;font-size:10px;color:var(--dm);margin-top:.15rem}
+
+/* Metrics bottom bar */
+.jmt{display:flex;flex-wrap:wrap;border-top:1px solid var(--br)}
+.jmc{flex:1;min-width:80px;padding:.9rem 1rem;text-align:center;border-right:1px solid var(--br)}
+.jmc:last-child{border-right:none}
+.jmv{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--teal);display:block;line-height:1}
+.jml{font-family:'DM Mono',monospace;font-size:10px;color:var(--dm);margin-top:.25rem}
+
+/* ── STEAM LAB ── */
+.lab-hero{border:1px solid var(--ora-b);border-radius:var(--r);background:var(--ora-l);padding:1.75rem;margin-bottom:1.25rem}
+.lab-hero-tag{font-family:'DM Mono',monospace;font-size:11px;color:var(--ora);background:rgba(255,255,255,.7);border:1px solid var(--ora-b);padding:.2rem .65rem;border-radius:4px;display:inline-block;margin-bottom:.85rem}
+.lab-hero-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:.55rem}
+.lab-hero-desc{font-size:13.5px;color:var(--mt);line-height:1.75;margin-bottom:1rem}
+.lab-hero-metrics{display:flex;flex-wrap:wrap;gap:1.5rem;padding-top:1rem;border-top:1px solid var(--ora-b)}
+.lm-val{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--ora);display:block;line-height:1}
+.lm-lbl{font-family:'DM Mono',monospace;font-size:10px;color:var(--mt);margin-top:.15rem}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.lab-card{border:1px solid var(--br);border-radius:var(--r);padding:1.15rem 1.25rem;background:var(--sf);transition:border-color .18s,box-shadow .18s}
+.lab-card:hover{border-color:var(--br2);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.lab-card-icon{font-size:1.5rem;margin-bottom:.6rem}
+.lab-card-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:.35rem}
+.lab-card-desc{font-size:12.5px;color:var(--mt);line-height:1.62}
+
+/* ── PORTFOLIO / PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.proj{border:1px solid var(--br);border-radius:var(--r);padding:1.25rem;background:var(--sf);display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s}
+.proj:hover{border-color:var(--br2);box-shadow:0 2px 14px rgba(0,0,0,.07);transform:translateY(-1px)}
+.proj.span2{grid-column:1/-1}
+.proj.feat{border-color:var(--ora-b);background:var(--ora-l)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.6rem}
+.proj-name{font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.35}
+.proj-status{font-family:'DM Mono',monospace;font-size:11px;padding:.15rem .55rem;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.proj-status.igcse{background:var(--teal-l);color:var(--teal);border:1px solid var(--teal-b)}
+.proj-status.steam{background:var(--ora-l);color:var(--ora);border:1px solid var(--ora-b)}
+.proj-status.maker{background:var(--pur-l);color:var(--pur);border:1px solid var(--pur-b)}
+.proj-status.research{background:var(--tg);color:var(--tt);border:1px solid var(--br)}
+.proj-desc{font-size:13px;color:var(--mt);line-height:1.65;flex:1;margin-bottom:.75rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.75rem}
+.proj-tag{font-family:'DM Mono',monospace;font-size:11px;padding:.15rem .5rem;border-radius:3px;background:var(--tg);color:var(--tt);border:1px solid var(--br)}
+.proj.feat .proj-tag{background:rgba(255,255,255,.65)}
+.proj-outcome{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--ora);margin-top:auto}
+
+/* ── TEACHING / CURRICULUM ── */
+.cur-list{display:flex;flex-direction:column;gap:1px;border:1px solid var(--br);border-radius:var(--r);overflow:hidden;background:var(--br)}
+.cur-card{background:var(--sf);padding:1rem 1.35rem;display:grid;grid-template-columns:90px 1fr;gap:1rem;align-items:start}
+.cur-yr{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--dm);padding-top:.15rem}
+.cur-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:.2rem}
+.cur-org{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--teal);margin-bottom:.4rem}
+.cur-desc{font-size:13px;color:var(--mt);line-height:1.65}
+
+/* ── SKILLS ── */
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.sk-card{border:1px solid var(--br);border-radius:var(--r);padding:1rem 1.2rem;background:var(--sf)}
+.sk-cat{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--dm);text-transform:uppercase;letter-spacing:.09em;margin-bottom:.65rem}
+.sk-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.sk-chip{font-family:'DM Mono',monospace;font-size:11.5px;padding:.22rem .6rem;border-radius:4px;background:var(--tg);color:var(--tt);border:1px solid var(--br);transition:all .15s;cursor:default}
+.sk-chip:hover{background:var(--teal-l);color:var(--teal);border-color:var(--teal-b)}
+
+/* ── EDUCATION ── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.edu-card{border:1px solid var(--br);border-radius:var(--r);padding:1.35rem;background:var(--sf)}
+.edu-yr{font-family:'DM Mono',monospace;font-size:11px;color:var(--dm);margin-bottom:.5rem}
+.edu-deg{font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.35;margin-bottom:.3rem}
+.edu-sch{font-size:13px;color:var(--mt);margin-bottom:.65rem}
+.edu-gpa{font-family:'DM Mono',monospace;font-size:11px;padding:.2rem .6rem;border-radius:4px;background:var(--teal-l);color:var(--teal);border:1px solid var(--teal-b);display:inline-block;margin-bottom:.65rem}
+.edu-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.edu-tag{font-family:'DM Mono',monospace;font-size:10.5px;padding:.15rem .5rem;border-radius:3px;background:var(--tg);color:var(--tt);border:1px solid var(--br)}
+
+/* Certs */
+.cert-list{display:flex;flex-direction:column;gap:.6rem;margin-top:2rem}
+.cert{border:1px solid var(--br);border-radius:var(--r);padding:.9rem 1.25rem;background:var(--sf);display:flex;align-items:center;gap:1rem}
+.cert-icon{width:42px;height:42px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;font-weight:500}
+.cert-icon.az{background:var(--pur-l);color:var(--pur);border:1px solid var(--pur-b)}
+.cert-icon.ai{background:var(--teal-l);color:var(--teal);border:1px solid var(--teal-b)}
+.cert-icon.ca{background:var(--ora-l);color:var(--ora);border:1px solid var(--ora-b)}
+.cert-title{font-size:14px;font-weight:500;color:var(--ink)}
+.cert-sub{font-size:12.5px;color:var(--mt);font-family:'DM Mono',monospace;margin-top:.15rem}
+
+/* ── CONTACT ── */
+.con-h{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1.3;color:var(--ink);margin-bottom:.85rem;max-width:480px}
+.con-body{font-size:15.5px;color:var(--mt);line-height:1.8;max-width:520px;margin-bottom:1.5rem}
+.con-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.con-link{display:inline-flex;align-items:center;gap:.45rem;font-size:13.5px;color:var(--mt);border:1px solid var(--br);border-radius:8px;padding:.45rem .9rem;background:var(--sf);transition:all .15s}
+.con-link:hover{color:var(--ink);border-color:var(--br2);box-shadow:0 1px 6px rgba(0,0,0,.07);text-decoration:none}
+.con-link svg{width:14px;height:14px;flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--br);padding:1.75rem 0}
+.fi{max-width:var(--max);margin:0 auto;padding:0 1.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-family:'DM Mono',monospace;font-size:12px;color:var(--dm)}
+.fi a{color:var(--teal)}
+
+/* ── REVEAL ANIMATION ── */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .mstrip{grid-template-columns:repeat(2,1fr)}
+  .mstrip .mc:nth-child(2){border-right:none}
+  .phi-grid,.proj-grid,.sk-grid,.edu-grid,.lab-grid{grid-template-columns:1fr}
+  .proj.span2{grid-column:auto}
+  .hero{padding:3.5rem 0 3rem}
+  .h1{font-size:1.85rem}
+  .nl a:not(:last-child):not(:nth-last-child(2)){display:none}
+  .cur-card{grid-template-columns:1fr}
+  .jmt .jmc:nth-child(n+4){display:none}
+  .cta-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="ni">
+    <span class="nb">arjun rathod</span>
+    <div class="nl">
+      <a href="#teaching">Teaching</a>
+      <a href="#steam">STEAM Lab</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="w">
+
+    <div class="av-wrap">
+      <div class="av">AR</div>
+      <div class="av-info">
+        <div class="av-name">Hi, I'm <span>Arjun Rathod</span></div>
+        <div class="av-loc">📍 The Creative School, Bangalore</div>
+      </div>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge teal"><span class="dot"></span>Open to opportunities</span>
+      <span class="badge">IGCSE Computer Science</span>
+      <span class="badge">STEAM Lab Lead</span>
+      <span class="badge">Tinker Studio Founder</span>
+    </div>
+
+    <h1 class="h1">
+      Building <em>makers, thinkers,</em><br>and problem-solvers —<br>one lesson at a time
+    </h1>
+
+    <div class="hero-body">
+      <p>I'm a passionate Computer Science teacher and STEAM Lab Lead at The Creative School, Bangalore. I deliver the full <strong>IGCSE CS curriculum</strong> while running a hands-on maker lab where students go from idea to physical prototype.</p>
+      <p>My teaching sits at the intersection of <strong>curriculum rigour and creative exploration</strong> — because the best CS students aren't just coders, they're builders who ask "why" and "what if" in the same breath.</p>
+    </div>
+
+    <div class="cta-row">
+      <a href="#portfolio" class="btn-p">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        View Portfolio
+      </a>
+      <a href="#teaching" class="btn-o">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.25278V19.2528M12 6.25278C10.8321 5.47686 9.24649 5 7.5 5C5.75351 5 4.16789 5.47686 3 6.25278V19.2528C4.16789 18.4769 5.75351 18 7.5 18C9.24649 18 10.8321 18.4769 12 19.2528M12 6.25278C13.1679 5.47686 14.7535 5 16.5 5C18.2465 5 19.8321 5.47686 21 6.25278V19.2528C19.8321 18.4769 18.2465 18 16.5 18C14.7535 18 13.1679 18.4769 12 19.2528"/></svg>
+        Curriculum Work
+      </a>
+      <a href="mailto:rathodarjun878@gmail.com" class="btn-o">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+        Contact
+      </a>
+    </div>
+
+    <div class="soc">
+      <a href="http://www.linkedin.com/in/arjun-rathod-5b5b97184" target="_blank" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="mailto:rathodarjun878@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+      </a>
+      <a href="https://arjunrathod.wixsite.com/my-site" target="_blank" aria-label="Portfolio site">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+      </a>
+    </div>
+
+    <!-- Metric strip -->
+    <div class="mstrip rv">
+      <div class="mc"><span class="mv" data-target="3" data-suffix="+">0+</span><div class="ml">Years teaching</div></div>
+      <div class="mc"><span class="mv" data-target="200" data-suffix="+">0+</span><div class="ml">Students taught</div></div>
+      <div class="mc"><span class="mv" data-target="6" data-suffix="">0</span><div class="ml">Portfolio projects</div></div>
+      <div class="mc"><span class="mv" data-target="1" data-suffix="">0</span><div class="ml">Makerspace founded</div></div>
+    </div>
+
+    <nav class="hn">
+      <a href="#teaching">IGCSE teaching</a>
+      <a href="#steam">STEAM lab</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Let's connect</a>
+    </nav>
+
+  </div>
+</section>
+
+<!-- ── TEACHING PHILOSOPHY ── -->
+<section class="sec" id="philosophy">
+  <div class="w">
+    <p class="sl rv">Teaching Philosophy</p>
+    <div class="phi-grid rv">
+      <div class="phi-cell">
+        <div class="phi-icon">🧠</div>
+        <div class="phi-title">Concept First</div>
+        <div class="phi-desc">Before the code, the logic. I teach students to decompose problems before they ever open a text editor.</div>
+      </div>
+      <div class="phi-cell">
+        <div class="phi-icon">🔨</div>
+        <div class="phi-title">Build to Learn</div>
+        <div class="phi-desc">Every concept earns its place when students can make something real with it — physical or digital.</div>
+      </div>
+      <div class="phi-cell">
+        <div class="phi-icon">🌱</div>
+        <div class="phi-title">Growth Over Grades</div>
+        <div class="phi-desc">IGCSE is a benchmark, not the ceiling. I design for curiosity that extends well beyond the exam.</div>
+      </div>
+      <div class="phi-cell">
+        <div class="phi-icon">🤝</div>
+        <div class="phi-title">Collaborative Inquiry</div>
+        <div class="phi-desc">The best learning happens in dialogue — between students, between ideas, between disciplines.</div>
+      </div>
+      <div class="phi-cell">
+        <div class="phi-icon">⚡</div>
+        <div class="phi-title">Interdisciplinary STEAM</div>
+        <div class="phi-desc">CS + Science + Art + Engineering = thinking that crosses borders. I build lessons that connect them.</div>
+      </div>
+      <div class="phi-cell">
+        <div class="phi-icon">📊</div>
+        <div class="phi-title">Data-Informed Teaching</div>
+        <div class="phi-desc">I track what works. Dashboards, attendance data, and student feedback drive how I iterate every term.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEACHING EXPERIENCE ── -->
+<section class="sec" id="teaching">
+  <div class="w">
+    <p class="sl rv">Work Experience</p>
+
+    <p style="font-size:14px;color:var(--mt);line-height:1.82;border-left:2px solid var(--br2);padding-left:1rem;margin-bottom:2rem" class="rv">
+      IGCSE curriculum design <span style="color:var(--teal)">→</span> classroom delivery <span style="color:var(--teal)">→</span> lab facilitation <span style="color:var(--teal)">→</span> student mentorship <span style="color:var(--teal)">→</span> program measurement — all within a single role.
+    </p>
+
+    <div class="job rv">
+      <div class="jh">
+        <div class="jlogo">TCS</div>
+        <div class="jinfo">
+          <div class="jorg">The Creative School · Bangalore, India</div>
+          <div class="jrole">IGCSE Computer Science Teacher &amp; STEAM Lab Lead</div>
+          <div class="jmeta">Jul 2022 – Present · 3 yrs · Secondary Education · IGCSE Cambridge</div>
+        </div>
+        <div class="jbadge">Current</div>
+      </div>
+
+      <div class="jsum">
+        Full ownership of the IGCSE Computer Science curriculum from planning to examination, alongside founding and running Tinker Studio — the school's first dedicated STEAM makerspace. Both roles run simultaneously, and both feed each other: theory in the classroom becomes prototype in the lab.
+      </div>
+
+      <div class="acc-list">
+        <!-- Accordion 1 -->
+        <div>
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <div>
+              <div class="acc-lbl">IGCSE Curriculum</div>
+              <div class="acc-title">Cambridge IGCSE Computer Science — Full Curriculum Delivery</div>
+            </div>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-sum">Delivering the complete Cambridge IGCSE 0478 syllabus — from computational thinking to programming, data representation, networking, and beyond.</p>
+            <ul class="acc-ul">
+              <li>Designed unit plans and schemes of work for all IGCSE CS topics: algorithms, data structures, programming, Boolean logic, networking, and databases</li>
+              <li>Created lesson plans with learning objectives aligned to Cambridge assessment criteria — including past paper integration and exam technique coaching</li>
+              <li>Wrote and delivered interactive lessons using pseudocode, flowcharts, and Python across multiple ability levels</li>
+              <li>Designed topic-specific assessments and tracked student progress against Cambridge grade descriptors</li>
+              <li>Supported students in developing strong algorithm design skills — consistently one of the highest-scoring areas in class evaluations</li>
+            </ul>
+            <div class="acc-chips">
+              <span class="chip-t">Cambridge IGCSE 0478</span>
+              <span class="chip-t">Python</span>
+              <span class="chip-t">Pseudocode</span>
+              <span class="chip-t">Algorithm Design</span>
+              <span class="chip-t">Databases</span>
+              <span class="chip-t">Networking</span>
+            </div>
+            <div class="acc-metrics">
+              <div><span class="am-val">2</span><div class="am-lbl">IGCSE lesson plans published</div></div>
+              <div><span class="am-val">100%</span><div class="am-lbl">syllabus coverage</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div>
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <div>
+              <div class="acc-lbl">Lesson Design</div>
+              <div class="acc-title">Algorithm Design &amp; Problem Solving — Signature Lesson Series</div>
+            </div>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-sum">A structured lesson series on computational thinking, decomposition, and algorithm design — one of the most critical and challenging IGCSE topic areas.</p>
+            <ul class="acc-ul">
+              <li>Developed a progressive lesson sequence that starts with everyday problem decomposition before moving to formal pseudocode and flowcharts</li>
+              <li>Used real-world scenarios (sorting a playlist, routing a delivery) to make abstract algorithms tangible and engaging</li>
+              <li>Introduced trace tables and dry-run exercises to build debugging habits from day one</li>
+              <li>Aligned all exercises to Cambridge exam questions to ensure direct exam readiness</li>
+              <li>Received positive feedback from students on lesson accessibility — particularly for students who found traditional CS instruction opaque</li>
+            </ul>
+            <div class="acc-chips">
+              <span class="chip-t">Algorithm Design</span>
+              <span class="chip-t">Pseudocode</span>
+              <span class="chip-t">Flowcharts</span>
+              <span class="chip-t">Trace Tables</span>
+              <span class="chip-t">Decomposition</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div>
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <div>
+              <div class="acc-lbl">Lesson Design</div>
+              <div class="acc-title">Database Design &amp; SQL — Practical Unit Plan</div>
+            </div>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-sum">A hands-on unit on databases — from data modelling concepts to building and querying real databases — built for IGCSE students with no prior exposure.</p>
+            <ul class="acc-ul">
+              <li>Designed a unit that builds from flat-file databases to relational databases, covering primary keys, foreign keys, and entity relationships</li>
+              <li>Incorporated SQL SELECT, INSERT, UPDATE, DELETE queries with real student-driven datasets (e.g. school library, student records)</li>
+              <li>Used visual ERD tools to make the abstract logic of table relationships concrete</li>
+              <li>Included practical tasks where students designed and populated their own databases from a given scenario</li>
+              <li>Tied directly to IGCSE Paper 2 database questions — students consistently perform above expectation on this topic</li>
+            </ul>
+            <div class="acc-chips">
+              <span class="chip-t">Databases</span>
+              <span class="chip-t">SQL</span>
+              <span class="chip-t">ERD Design</span>
+              <span class="chip-t">Relational Data</span>
+              <span class="chip-t">IGCSE Paper 2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 4 -->
+        <div>
+          <button class="acc-btn" onclick="toggleAcc(this)" style="border-bottom:none">
+            <div>
+              <div class="acc-lbl">Data &amp; Analytics</div>
+              <div class="acc-title">Student Progress Tracking &amp; Reporting Dashboards</div>
+            </div>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body" style="border-bottom:none">
+            <p class="acc-sum">Built data systems to track student engagement, assessment performance, and program effectiveness — supporting data-driven decisions for school leadership.</p>
+            <ul class="acc-ul">
+              <li>Designed dashboards in Looker Studio tracking attendance, assessment scores, and topic-by-topic performance across IGCSE cohorts</li>
+              <li>Automated weekly reporting using Google Sheets and Apps Script — cutting manual reporting effort by 33%</li>
+              <li>Built reusable SQL query templates for common reporting questions (attendance trends, grade distribution, topic gaps)</li>
+              <li>Delivered data insights and student outcome reports directly to school leadership every term</li>
+            </ul>
+            <div class="acc-chips">
+              <span class="chip-t">Looker Studio</span>
+              <span class="chip-t">Google Sheets</span>
+              <span class="chip-t">Apps Script</span>
+              <span class="chip-t">SQL</span>
+              <span class="chip-t">Power BI</span>
+            </div>
+            <div class="acc-metrics">
+              <div><span class="am-val">33%</span><div class="am-lbl">reporting effort saved</div></div>
+              <div><span class="am-val">3+</span><div class="am-lbl">dashboards in production</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job metrics -->
+      <div class="jmt">
+        <div class="jmc"><span class="jmv">3+</span><div class="jml">years at school</div></div>
+        <div class="jmc"><span class="jmv">200+</span><div class="jml">students taught</div></div>
+        <div class="jmc"><span class="jmv">IGCSE</span><div class="jml">Cambridge certified</div></div>
+        <div class="jmc"><span class="jmv">1</span><div class="jml">makerspace founded</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STEAM LAB ── -->
+<section class="sec" id="steam">
+  <div class="w">
+    <p class="sl rv">STEAM Lab — Tinker Studio</p>
+
+    <div class="lab-hero rv">
+      <div class="lab-hero-tag">🔬 Tinker Studio · The Creative School, Bangalore</div>
+      <div class="lab-hero-title">Founded, designed, and led the school's first dedicated STEAM makerspace</div>
+      <div class="lab-hero-desc">
+        Tinker Studio didn't exist until I built it. From sourcing equipment and designing the physical space to writing the project curriculum and running weekly sessions — I built a maker culture inside a progressive school from zero. Students here go from sketching an idea to holding a working prototype.
+      </div>
+      <div class="lab-hero-metrics">
+        <div><span class="lm-val">1st</span><div class="lm-lbl">makerspace at school</div></div>
+        <div><span class="lm-val">3+</span><div class="lm-lbl">years running</div></div>
+        <div><span class="lm-val">100+</span><div class="lm-lbl">student projects</div></div>
+        <div><span class="lm-val">∞</span><div class="lm-lbl">iterations encouraged</div></div>
+      </div>
+    </div>
+
+    <div class="lab-grid rv">
+      <div class="lab-card">
+        <div class="lab-card-icon">🖨️</div>
+        <div class="lab-card-title">3D Printing & Design</div>
+        <div class="lab-card-desc">Students design in Tinkercad and Blender before printing physical prototypes. Emphasis on iteration — first print is never the last.</div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card-icon">⚡</div>
+        <div class="lab-card-title">Electronics & Arduino</div>
+        <div class="lab-card-desc">Circuits, sensors, servo motors, and microcontrollers. Students have built obstacle-detecting glasses, smart systems, and automated devices.</div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card-icon">🔧</div>
+        <div class="lab-card-title">Woodworking & Fabrication</div>
+        <div class="lab-card-desc">Hands-on material work — cutting, joining, finishing. One of the most popular lab activities because students get to make real physical objects.</div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card-icon">✂️</div>
+        <div class="lab-card-title">Laser Cutting & PCB Fab</div>
+        <div class="lab-card-desc">Precision fabrication tools for advanced student projects. Laser cutting lets students add polish to functional prototypes.</div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card-icon">🐍</div>
+        <div class="lab-card-title">Python & Programming</div>
+        <div class="lab-card-desc">From lab control scripts to data logging for experiments — Python connects the physical and digital sides of the STEAM curriculum.</div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card-icon">🎨</div>
+        <div class="lab-card-title">Blender & Digital Making</div>
+        <div class="lab-card-desc">3D modelling, animation, and digital design. Students use Blender to plan physical builds and create standalone digital artefacts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTFOLIO SHOWCASE ── -->
+<section class="sec" id="portfolio">
+  <div class="w">
+    <p class="sl rv">Portfolio Showcase</p>
+    <a href="https://arjunrathod.wixsite.com/my-site/portfolio" target="_blank"
+       style="display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Mono',monospace;font-size:13px;color:var(--mt);margin-bottom:1.5rem;transition:color .15s"
+       onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--mt)'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+      arjunrathod.wixsite.com/my-site
+    </a>
+
+    <div class="proj-grid rv">
+
+      <!-- Featured: Obstacle Detecting Glasses -->
+      <div class="proj span2 feat">
+        <div class="proj-top">
+          <div class="proj-name">Obstacle Detecting Glasses for Visually Impaired People</div>
+          <div class="proj-status steam">STEAM Project</div>
+        </div>
+        <div class="proj-desc">
+          A student-built assistive technology project using ultrasonic sensors and Arduino — glasses that detect obstacles and alert the wearer via vibration or sound. A flagship project that combined electronics, empathy, and engineering into a real-world assistive device.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Arduino</span>
+          <span class="proj-tag">Ultrasonic Sensor</span>
+          <span class="proj-tag">Assistive Technology</span>
+          <span class="proj-tag">Electronics</span>
+          <span class="proj-tag">Student-led</span>
+        </div>
+        <div class="proj-outcome">🏆 Flagship project — student-designed assistive tech for real-world impact</div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">IGCSE Lesson Plan — Algorithm Design &amp; Problem Solving</div>
+          <div class="proj-status igcse">IGCSE CS</div>
+        </div>
+        <div class="proj-desc">
+          Complete lesson plan for teaching computational thinking, decomposition, pseudocode, and flowcharts to IGCSE students. Aligned to Cambridge 0478 Paper 1 criteria with real-world examples and scaffolded exercises.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Pseudocode</span>
+          <span class="proj-tag">Flowcharts</span>
+          <span class="proj-tag">Cambridge 0478</span>
+          <span class="proj-tag">Algorithm Design</span>
+        </div>
+        <a href="https://arjunrathod.wixsite.com/my-site/portfolio-collections/my-portfolio/igcse-lesson-plan-algorithm-design-and-problem-solving"
+           target="_blank" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--teal);margin-top:.75rem;display:inline-block">
+          View lesson plan ↗
+        </a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">IGCSE Lesson Plan — Database Design &amp; SQL</div>
+          <div class="proj-status igcse">IGCSE CS</div>
+        </div>
+        <div class="proj-desc">
+          Structured unit on databases — from flat-file to relational, ERD design, and SQL querying. Built for students new to databases, with scaffolded tasks and real-world scenarios aligned to Paper 2.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">SQL</span>
+          <span class="proj-tag">ERD</span>
+          <span class="proj-tag">Relational DB</span>
+          <span class="proj-tag">Cambridge 0478</span>
+        </div>
+        <a href="https://arjunrathod.wixsite.com/my-site/portfolio-collections/my-portfolio/igcse-lesson-plan-database"
+           target="_blank" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--teal);margin-top:.75rem;display:inline-block">
+          View lesson plan ↗
+        </a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">Woodworking Projects with Students</div>
+          <div class="proj-status maker">Maker Education</div>
+        </div>
+        <div class="proj-desc">
+          Hands-on woodworking sessions facilitated inside Tinker Studio. Students designed, cut, joined, and finished real wooden objects — building spatial reasoning, patience, and craftsmanship alongside technical skills.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Woodworking</span>
+          <span class="proj-tag">Design Thinking</span>
+          <span class="proj-tag">Maker Education</span>
+          <span class="proj-tag">Tinker Studio</span>
+        </div>
+        <a href="https://arjunrathod.wixsite.com/my-site/portfolio-collections/my-portfolio/woodworking-projects-with-students"
+           target="_blank" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--teal);margin-top:.75rem;display:inline-block">
+          View project ↗
+        </a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">STEAM Lab Equipment Setup</div>
+          <div class="proj-status steam">Lab Design</div>
+        </div>
+        <div class="proj-desc">
+          Full equipment sourcing, procurement, and setup for Tinker Studio. Includes 3D printers, laser cutters, Arduino kits, woodworking tools, soldering stations, and digital design workstations — built from zero.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Lab Setup</span>
+          <span class="proj-tag">Equipment Procurement</span>
+          <span class="proj-tag">3D Printing</span>
+          <span class="proj-tag">Arduino</span>
+        </div>
+        <a href="https://arjunrathod.wixsite.com/my-site/portfolio-collections/my-portfolio/stem-lab-equipment"
+           target="_blank" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--teal);margin-top:.75rem;display:inline-block">
+          View setup ↗
+        </a>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">STEAM Lab Space Design</div>
+          <div class="proj-status steam">Lab Design</div>
+        </div>
+        <div class="proj-desc">
+          Physical design and layout of Tinker Studio — workspace zoning for electronics, fabrication, woodworking, and digital making. The space was purpose-built to enable different project types simultaneously.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Space Design</span>
+          <span class="proj-tag">Makerspace</span>
+          <span class="proj-tag">Learning Environment</span>
+        </div>
+        <a href="https://arjunrathod.wixsite.com/my-site/portfolio-collections/my-portfolio/stem-lab-setup"
+           target="_blank" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--teal);margin-top:.75rem;display:inline-block">
+          View space ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CURRICULUM & TEACHING ── -->
+<section class="sec" id="curriculum">
+  <div class="w">
+    <p class="sl rv">Curriculum &amp; Teaching Contributions</p>
+    <div class="cur-list rv">
+      <div class="cur-card">
+        <div class="cur-yr">2022–Present</div>
+        <div>
+          <div class="cur-title">IGCSE Computer Science — Full Syllabus Delivery</div>
+          <div class="cur-org">The Creative School · Cambridge IGCSE 0478</div>
+          <div class="cur-desc">End-to-end curriculum delivery covering computational thinking, algorithm design, programming (Python + pseudocode), data representation, networking, databases, and Boolean logic. All units aligned to Cambridge assessment criteria.</div>
+        </div>
+      </div>
+      <div class="cur-card">
+        <div class="cur-yr">2022–Present</div>
+        <div>
+          <div class="cur-title">STEAM Lab Curriculum — Tinker Studio</div>
+          <div class="cur-org">The Creative School · Makerspace Education</div>
+          <div class="cur-desc">Designed the entire STEAM Lab curriculum from zero: project briefs, skill progressions, and assessment rubrics for woodworking, 3D printing, electronics, and programming. Students progress from guided projects to self-directed making.</div>
+        </div>
+      </div>
+      <div class="cur-card">
+        <div class="cur-yr">2022–Present</div>
+        <div>
+          <div class="cur-title">Python Programming — Secondary Levels</div>
+          <div class="cur-org">The Creative School · Computer Science</div>
+          <div class="cur-desc">Taught Python from fundamentals (variables, loops, functions) through to data structures, file handling, and basic automation. Built in-class projects that connect programming to student interests — games, simulations, and real-world scripts.</div>
+        </div>
+      </div>
+      <div class="cur-card">
+        <div class="cur-yr">2022–Present</div>
+        <div>
+          <div class="cur-title">Data Literacy &amp; Analytics Workshops — Staff</div>
+          <div class="cur-org">The Creative School · Internal Professional Development</div>
+          <div class="cur-desc">Ran SQL and data literacy workshops for non-technical teaching staff. Built reusable query templates, introduced Looker Studio dashboards, and drove self-service analytics adoption — reducing ad-hoc reporting requests measurably each term.</div>
+        </div>
+      </div>
+      <div class="cur-card">
+        <div class="cur-yr">2020–2022</div>
+        <div>
+          <div class="cur-title">Field Research — Tribal Education Access in Yavatmal</div>
+          <div class="cur-org">Azim Premji University · MA Development Thesis</div>
+          <div class="cur-desc">Qualitative fieldwork across tribal communities in Yavatmal, Maharashtra. Studied education access barriers, community mobilisation, and logframe design in partnership with DSC, Samajbandh, and Mahindra CSR. Grounded my teaching in real understanding of educational inequity.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section class="sec" id="skills">
+  <div class="w">
+    <p class="sl rv">Skills</p>
+    <div class="sk-grid rv">
+      <div class="sk-card">
+        <div class="sk-cat">IGCSE Teaching</div>
+        <div class="sk-chips">
+          <span class="sk-chip">Cambridge IGCSE 0478</span>
+          <span class="sk-chip">Scheme of Work Design</span>
+          <span class="sk-chip">Lesson Planning</span>
+          <span class="sk-chip">Exam Technique</span>
+          <span class="sk-chip">Differentiation</span>
+          <span class="sk-chip">Assessment Design</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Computer Science</div>
+        <div class="sk-chips">
+          <span class="sk-chip">Python</span>
+          <span class="sk-chip">Pseudocode</span>
+          <span class="sk-chip">Algorithm Design</span>
+          <span class="sk-chip">SQL & Databases</span>
+          <span class="sk-chip">Networking</span>
+          <span class="sk-chip">Boolean Logic</span>
+          <span class="sk-chip">Data Structures</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Maker & STEAM</div>
+        <div class="sk-chips">
+          <span class="sk-chip">Arduino</span>
+          <span class="sk-chip">3D Printing</span>
+          <span class="sk-chip">Tinkercad</span>
+          <span class="sk-chip">Blender</span>
+          <span class="sk-chip">Laser Cutting</span>
+          <span class="sk-chip">PCB Fabrication</span>
+          <span class="sk-chip">Woodworking</span>
+          <span class="sk-chip">Soldering</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Analytics & BI</div>
+        <div class="sk-chips">
+          <span class="sk-chip">Power BI</span>
+          <span class="sk-chip">Looker Studio</span>
+          <span class="sk-chip">Google Sheets</span>
+          <span class="sk-chip">Apps Script</span>
+          <span class="sk-chip">Pandas</span>
+          <span class="sk-chip">SQL</span>
+          <span class="sk-chip">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Curriculum & Pedagogy</div>
+        <div class="sk-chips">
+          <span class="sk-chip">STEAM Integration</span>
+          <span class="sk-chip">Project-Based Learning</span>
+          <span class="sk-chip">Inquiry-Based Learning</span>
+          <span class="sk-chip">Collaborative Learning</span>
+          <span class="sk-chip">Formative Assessment</span>
+          <span class="sk-chip">Bloom's Taxonomy</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Tools & Platforms</div>
+        <div class="sk-chips">
+          <span class="sk-chip">Google Workspace</span>
+          <span class="sk-chip">Microsoft Office</span>
+          <span class="sk-chip">Jupyter Notebook</span>
+          <span class="sk-chip">BigQuery</span>
+          <span class="sk-chip">Git</span>
+          <span class="sk-chip">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section class="sec" id="education">
+  <div class="w">
+    <p class="sl rv">Education</p>
+    <div class="edu-grid rv">
+      <div class="edu-card">
+        <div class="edu-yr">2020 – 2022</div>
+        <div class="edu-deg">Master of Arts in Development</div>
+        <div class="edu-sch">Azim Premji University, Bangalore</div>
+        <div class="edu-gpa">CGPA 7.88</div>
+        <div style="font-size:12.5px;color:var(--mt);line-height:1.65;margin-bottom:.65rem">
+          Thesis: Education access for tribal communities in Yavatmal, Maharashtra. Fieldwork with DSC, Samajbandh &amp; Mahindra CSR. Grounded my teaching practice in real-world education research.
+        </div>
+        <div class="edu-tags">
+          <span class="edu-tag">Education Systems</span>
+          <span class="edu-tag">Program Management</span>
+          <span class="edu-tag">Qualitative Research</span>
+          <span class="edu-tag">M&amp;E</span>
+          <span class="edu-tag">Field Execution</span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-yr">2016 – 2020</div>
+        <div class="edu-deg">B.E. in Electrical Engineering</div>
+        <div class="edu-sch">Rajiv Gandhi College of Engineering &amp; Research, Nagpur</div>
+        <div class="edu-gpa">CGPA 8.14</div>
+        <div style="font-size:12.5px;color:var(--mt);line-height:1.65;margin-bottom:.65rem">
+          Engineering foundation that directly informs my STEAM Lab work — circuits, electronics, and systems thinking were the seeds of what became Tinker Studio.
+        </div>
+        <div class="edu-tags">
+          <span class="edu-tag">Circuit Design</span>
+          <span class="edu-tag">Signal Processing</span>
+          <span class="edu-tag">Control Systems</span>
+          <span class="edu-tag">ATmega16 Robotics</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="sl rv" style="margin-top:3rem">Certifications</p>
+    <div class="cert-list rv">
+      <div class="cert">
+        <div class="cert-icon az">AZ</div>
+        <div>
+          <div class="cert-title">Microsoft Azure AI-900 — AI Fundamentals</div>
+          <div class="cert-sub">Microsoft · 2023 · Score: 836 / 1000</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon ai">AI</div>
+        <div>
+          <div class="cert-title">Full Stack AI &amp; Data Science</div>
+          <div class="cert-sub">Python · Machine Learning · Statistics · AI · 2023</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon ca">CS</div>
+        <div>
+          <div class="cert-title">IGCSE Computer Science Curriculum Delivery</div>
+          <div class="cert-sub">Cambridge Assessment International Education · 2022–Present</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="sec" id="contact">
+  <div class="w">
+    <p class="sl rv">Let's connect</p>
+    <h2 class="con-h rv">
+      Looking for a CS teacher who builds as well as they teach? Let's talk.
+    </h2>
+    <p class="con-body rv">
+      I'm open to IGCSE Computer Science teaching roles, STEAM Lab leadership positions, and curriculum design collaborations — in Bangalore, Hyderabad, Pune, or internationally. I also welcome conversations about maker education, EdTech, and progressive pedagogy.
+    </p>
+    <div class="con-links rv">
+      <a href="mailto:rathodarjun878@gmail.com" class="con-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+        rathodarjun878@gmail.com
+      </a>
+      <a href="http://www.linkedin.com/in/arjun-rathod-5b5b97184" target="_blank" class="con-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://arjunrathod.wixsite.com/my-site" target="_blank" class="con-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+        Portfolio site
+      </a>
+      <a href="tel:+917218893715" class="con-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        +91 72188 93715
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="fi">
+    <span>Arjun Rathod · IGCSE CS Teacher &amp; STEAM Lab Lead · 2025</span>
+    <span>The Creative School, Bangalore</span>
+  </div>
+</footer>
+
+<script>
+/* ── NAV SHOW ON SCROLL ── */
+const nav = document.getElementById('nav');
+const navLinks = document.querySelectorAll('.nl a');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('show', scrollY > 260);
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (scrollY >= s.offsetTop - 130) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    const href = a.getAttribute('href');
+    a.classList.toggle('on', href === '#' + cur ||
+      (href === '#teaching' && cur === 'hero'));
+  });
+}, { passive: true });
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+/* ── ANIMATED COUNTERS ── */
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    const dur = 1300;
+    const start = performance.now();
+    const tick = now => {
+      const p = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(ease * target) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    co.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => co.observe(el));
+
+/* ── ACCORDION ── */
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const icon = btn.querySelector('.acc-icon');
+  const isOpen = body.classList.contains('show');
+  // Close all others
+  document.querySelectorAll('.acc-body.show').forEach(b => b.classList.remove('show'));
+  document.querySelectorAll('.acc-icon.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('show');
+    icon.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
